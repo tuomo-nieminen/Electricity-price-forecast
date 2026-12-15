@@ -1,8 +1,8 @@
 # Energy price forecast
 
-Automated ETL pipeline for predicting energy prices in Finland using auto_arima
+Automated ETL pipeline for predicting energy prices in Finland using XGBoost
 
-Project provides a 72-hour forecast for electricity prices by taking into account windpower generation forecast and temperature forecast.
+Project provides a 24-hour forecast for electricity prices by taking into account windpower generation forecast and temperature forecast.
 
 ![Electricity Price Forecast Dashboard](images/dashboard.png)
 
@@ -11,15 +11,16 @@ Project provides a 72-hour forecast for electricity prices by taking into accoun
 - Fetches windpower and temperature forecast from Fingrid API and Open-Meteo API
 
 ### Time-Series modeling
-- Uses auto_arima model with 24h seasonality and windpower and temperature as exogenous variables
+- Uses XGBoost with windpower, temperature, lagged prices, and cyclical calendar features (hour, weekday, season)
+- Trains on historical hours and predicts the next 24 hours from Fingrid and Open-Meteo forecasts
 
 ### Database integration
-- Stores the 72h hourly forecast in a MySQL database
+- Stores the 24h hourly forecast in a Supabase database
 
 ### Visualization
 - Uses PowerBI dashboard to visualise forecast
-    - 72h forecast graph
-    - Highest and lowest price for the next 72 hours
+    - 24h forecast graph
+    - Highest and lowest price for the next 24 hours
     - Average price for each day
 
 
