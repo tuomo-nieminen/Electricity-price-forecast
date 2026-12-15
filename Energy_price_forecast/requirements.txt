@@ -1,6 +1,0 @@
-requests
-pandas>=2.0.0
-pmdarima
-python-dotenv
-SQLAlchemy>=2.0.0
-mysql-connector-python
